@@ -67,6 +67,7 @@ public struct SafepayPayerAuthenticationConfiguration {
 public struct PayerAuthenticationData {
     public let tracker: String
     public let requestId: String?
+    public let errorMessage: String?
 }
 
 public struct PayerAuthenticationErrorData {

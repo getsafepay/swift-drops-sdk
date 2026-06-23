@@ -227,7 +227,8 @@ public final class SafepayPayerAuthenticationView: UIView {
         let tracker = (detail?["tracker"] as? String).flatMap { $0.isEmpty ? nil : $0 }
             ?? configuration?.tracker ?? ""
         let requestId = (detail?["request_id"] as? String).flatMap { $0.isEmpty ? nil : $0 }
-        return PayerAuthenticationData(tracker: tracker, requestId: requestId)
+        let errorMessage = (detail?["errorMessage"] as? String).flatMap { $0.isEmpty ? nil : $0 }
+        return PayerAuthenticationData(tracker: tracker, requestId: requestId, errorMessage: errorMessage)
     }
 
     private func buildPropertyUpdatePayload(_ configuration: SafepayPayerAuthenticationConfiguration) -> [String: Any] {
